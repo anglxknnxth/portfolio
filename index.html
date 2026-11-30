@@ -3,7 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Angel Kenneth Reyes | Senior Fullstack Developer</title>
+<title>Angel Kenneth Reyes | Senior Full-Stack Software Engineer</title>
+<meta name="description" content="Senior Full-Stack Software Engineer with 7+ years building web apps, APIs, payment integrations and AI features across ticketing, banking, digital media and retail.">
+<meta name="author" content="Angel Kenneth Reyes">
+<meta name="theme-color" content="#2447D6">
+<link rel="canonical" href="https://angelkennethreyes.netlify.app/">
+<!-- Link previews (Facebook, Messenger, LinkedIn, Viber, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Angel Kenneth Reyes">
+<meta property="og:url" content="https://angelkennethreyes.netlify.app/">
+<meta property="og:title" content="Angel Kenneth Reyes | Senior Full-Stack Software Engineer">
+<meta property="og:description" content="7+ years building web apps, APIs, payment integrations and AI features. React, Vue, Node.js, Laravel, AWS, Docker.">
+<meta property="og:image" content="https://angelkennethreyes.netlify.app/profile-photo.png">
+<meta property="og:image:alt" content="Angel Kenneth Reyes">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Angel Kenneth Reyes | Senior Full-Stack Software Engineer">
+<meta name="twitter:description" content="7+ years building web apps, APIs, payment integrations and AI features.">
+<meta name="twitter:image" content="https://angelkennethreyes.netlify.app/profile-photo.png">
 <link rel="icon" href="icon.png" type="image/png">
 <script>
   // Apply saved / system theme before paint (no flash)
@@ -40,7 +56,9 @@
     --danger: #F87171; --success: #4ADE80;
     color-scheme: dark;
   }
-  :root[data-theme="dark"] .blob { opacity: 0.14; }
+  :root { --dot: rgba(24,24,27,0.17); }
+  :root[data-theme="dark"] { --dot: rgba(255,255,255,0.13); }
+  :root[data-theme="dark"] .blob { opacity: 0.16; }
   :root[data-theme="dark"] .skill-logo img.inv { filter: invert(1) hue-rotate(180deg) brightness(1.1); }
   :root[data-theme="dark"] .btn-linkedin { color: #4A9EF0; background: rgba(74,158,240,0.1); border-color: rgba(74,158,240,0.3); }
   html { scroll-behavior: smooth; }
@@ -70,10 +88,20 @@
   .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 0 5rem; position: relative; overflow: hidden; }
   .hero .container { display: flex; align-items: center; justify-content: space-between; gap: 4rem; }
   .hero-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-  .blob { display: none; }
-  .blob-1 { width: 500px; height: 500px; background: var(--primary); top: -100px; right: -100px; }
-  .blob-2 { width: 400px; height: 400px; background: #6E8EFF; bottom: 0; left: -80px; }
-  .blob-3 { width: 300px; height: 300px; background: var(--primary); top: 40%; left: 40%; }
+  /* Hero background: dot grid + drifting glows + cursor spotlight */
+  .hero-bg { overflow: hidden; }
+  .hero-grid { position: absolute; inset: -40px; background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 30%, transparent 75%); animation: grid-pan 40s linear infinite; }
+  @keyframes grid-pan { to { transform: translate(26px, 26px); } }
+  .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.22; will-change: transform; }
+  .blob-1 { width: 520px; height: 520px; background: var(--primary); top: -160px; right: -120px; animation: drift-a 18s ease-in-out infinite alternate; }
+  .blob-2 { width: 420px; height: 420px; background: #6E8EFF; bottom: -140px; left: -120px; opacity: 0.18; animation: drift-b 22s ease-in-out infinite alternate; }
+  .blob-3 { width: 260px; height: 260px; background: #38BDF8; top: 35%; left: 42%; opacity: 0.10; animation: drift-a 26s ease-in-out infinite alternate-reverse; }
+  @keyframes drift-a { from { translate: 0 0; } to { translate: -60px 50px; } }
+  @keyframes drift-b { from { translate: 0 0; } to { translate: 70px -40px; } }
+  .hero-spot { position: absolute; inset: 0; background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 30%), var(--primary-soft), transparent 70%); opacity: 0; transition: opacity 0.4s; }
+  .hero:hover .hero-spot { opacity: 1; }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; z-index: 0; }
+  @media (prefers-reduced-motion: reduce) { .hero-grid, .blob { animation: none !important; } }
   .hero-content { position: relative; z-index: 1; flex: 1; min-width: 0; }
   .hero-photo { position: relative; z-index: 1; flex-shrink: 0; width: 300px; height: 300px; border-radius: 50%; padding: 8px; border: 1px solid var(--border-strong); will-change: transform; }
   .hero-photo img { border-radius: 50% !important; background: var(--bg3); }
@@ -93,7 +121,7 @@
   .btn-resume:hover { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
   .btn-resume svg { transition: transform 0.2s; }
   .btn-resume:hover svg { transform: translateY(2px); }
-  section { padding: 6rem 0; }
+  section { padding: 6rem 0; overflow-x: clip; }
   .section-header { margin-bottom: 3rem; }
   .section-tag { display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); margin-bottom: 0.6rem; }
   .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; }
@@ -104,14 +132,17 @@
   .skill-dot { display: none; }
   .skill-group-head h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 600; }
   .skill-count { font-size: 0.75rem; color: var(--muted); }
-  .skill-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; max-width: 1040px; margin: 0 auto; }
-  .skill-tile { width: 124px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 1.2rem 0.5rem 1rem; text-align: center; opacity: 0; transform: translateY(14px); transition: opacity 0.5s var(--d, 0s), transform 0.5s var(--d, 0s); }
+  .skill-tiles { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.25rem; max-width: calc(5 * 128px + 4 * 0.25rem); margin: 0 auto; }
+  .skill-tile { width: 128px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 1.2rem 0.5rem 1rem; text-align: center; opacity: 0; transform: translateY(14px); transition: opacity 0.5s var(--d, 0s), transform 0.5s var(--d, 0s); }
   .skill-logo { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; transition: transform 0.25s; }
   .skill-tile:hover .skill-logo { transform: translateY(-3px) scale(1.06); }
   .skill-logo img, .skill-logo svg { width: 48px; height: 48px; object-fit: contain; display: block; }
   .skill-logo img.wide { width: 56px; }
   .skill-name { font-size: 0.85rem; color: var(--muted); line-height: 1.3; }
   .skill-tile:hover .skill-name { color: var(--text); }
+  .skill-tile.has-sub { width: 128px; gap: 8px; }
+  .skill-tile.has-sub .skill-logo { margin-bottom: 4px; }
+  .skill-sub { font-size: 0.72rem; color: var(--muted); opacity: 0.85; line-height: 1.45; margin-top: -4px; }
   .skill-group.visible .skill-tile { opacity: 1; transform: none; }
   .projects-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.5rem; }
   .project-card { transition: transform 0.25s, opacity 0.6s; }
@@ -184,9 +215,47 @@
     html { scroll-behavior: auto; }
     .reveal, .skill-tile { opacity: 1 !important; transform: none !important; transition: none !important; }
   }
+  /* ── Mobile menu ── */
+  .menu-toggle { display: none; width: 40px; height: 40px; margin-left: 0.5rem; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--card); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .menu-toggle span { display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--text); transition: transform 0.25s, opacity 0.2s; }
+  nav.open .menu-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  nav.open .menu-toggle span:nth-child(2) { opacity: 0; }
+  nav.open .menu-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* ── About ── */
+  .about { border-top: 1px solid var(--border); }
+  .about-layout { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4rem; align-items: start; }
+  .about-body p { font-size: 1.05rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.1rem; }
+  .about-body strong { color: var(--text); font-weight: 500; }
+  .about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+  .about-facts dt { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
+  .about-facts dd { font-size: 0.95rem; color: var(--text); }
+
+  .projects-more { text-align: center; margin-top: 3rem; color: var(--muted); font-size: 0.95rem; }
+  .projects-more a { color: var(--primary); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--primary-line); transition: border-color 0.2s; }
+  .projects-more a:hover { border-color: var(--primary); }
+
+  /* ── Back to top ── */
+  .to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 90; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.3s, transform 0.3s, border-color 0.2s, color 0.2s; }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+  .to-top:hover { border-color: var(--primary); color: var(--primary); }
+
   @media (max-width: 1200px) { .projects-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 900px) { .about-layout { grid-template-columns: 1fr; gap: 1.5rem; } }
+  @media (max-width: 768px) {
+    .menu-toggle { display: inline-flex; order: 3; }
+    .nav-links { display: flex !important; position: absolute; top: 100%; left: 0; right: 0; margin: 0; flex-direction: column; gap: 0; padding: 0.5rem 1.5rem 1rem; background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: 0 16px 30px -20px rgba(0,0,0,0.3); opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+    nav.open .nav-links { opacity: 1; transform: none; pointer-events: auto; }
+    .nav-links a { padding: 0.8rem 0; font-size: 1rem; border-bottom: 1px solid var(--border); }
+    .nav-links a:last-child { border-bottom: none; }
+    .nav-links a::after { display: none; }
+    .theme-toggle { margin-left: auto; }
+   
+    .about-facts { grid-template-columns: 1fr; }
+   
+  }
   @media (max-width: 1024px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 768px) { .nav-links { display: none; } section { padding: 4rem 0; } .hero { padding: 7rem 0 4rem; } .hero .container { flex-direction: column-reverse; gap: 2.5rem; } .hero-photo { width: 150px; height: 150px; padding: 5px; } .projects-grid { grid-template-columns: 1fr; } .skill-tile { width: calc(33.333% - 0.25rem); padding: 1rem 0.25rem; } .skill-logo, .skill-logo img, .skill-logo svg { width: 40px; height: 40px; } .skill-name { font-size: 0.78rem; } }
+  @media (max-width: 768px) { .nav-links { display: none; } section { padding: 4rem 0; } .hero { padding: 7rem 0 4rem; } .hero .container { flex-direction: column-reverse; gap: 2.5rem; } .hero-photo { width: 150px; height: 150px; padding: 5px; } .projects-grid { grid-template-columns: 1fr; } .skill-tile { width: calc(33.333% - 0.25rem); padding: 1rem 0.25rem; } .skill-tile.has-sub { width: calc(66.666% - 0.25rem); } .skill-logo, .skill-logo img, .skill-logo svg { width: 40px; height: 40px; } .skill-name { font-size: 0.78rem; } }
 </style>
 </head>
 <body>
@@ -195,12 +264,16 @@
 <nav id="nav">
   <div class="nav-inner">
     <a href="#home" class="nav-logo" style="text-decoration:none;">AKR</a>
-    <div class="nav-links">
+    <div class="nav-links" id="nav-links">
       <a href="#home">Home</a>
+      <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </div>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -209,10 +282,12 @@
 </nav>
 
 <section class="hero" id="home">
-  <div class="hero-bg">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
     <div class="blob blob-1" data-speed="0.35"></div>
     <div class="blob blob-2" data-speed="-0.2"></div>
     <div class="blob blob-3" data-speed="0.15"></div>
+    <div class="hero-spot" id="hero-spot"></div>
   </div>
   <div class="container">
     <div class="hero-content reveal from-left">
@@ -221,16 +296,14 @@
         <span class="name-line">Angel Kenneth</span>
         <span class="name-line">Reyes</span>
       </h1>
-      <p class="hero-desc">Senior Fullstack Developer crafting fast, scalable, and beautiful web experiences — from API design to pixel-perfect interfaces.</p>
+      <p class="hero-desc"><span data-profile="title">Senior Full-Stack Software Engineer</span> building fast, scalable web apps, APIs, payment integrations, and AI features, from backend design to pixel-perfect interfaces.</p>
       <div class="hero-actions">
-        <a href="#projects" class="btn-primary">View my work</a>
-        <a href="#contact" class="btn-ghost btn-icon">
+        <a href="#contact" class="btn-primary btn-icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
           Contact me
         </a>
         <a href="Angel_Kenneth_Reyes_Resume.pdf" download class="btn-ghost btn-resume">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-          Download resume
+          CV
         </a>
         <a href="#" class="btn-linkedin" id="hero-linkedin" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -239,7 +312,29 @@
     </div>
     <div class="hero-photo reveal from-right" style="--d:0.15s" data-speed="-0.12">
       <div class="hero-photo-ring"></div>
-      <img src="profile-photo.png" alt="Angel Kenneth Reyes" style="width:100%;height:100%;object-fit:cover;border-radius:24px;">
+      <img src="profile-photo.webp" alt="Angel Kenneth Reyes" width="400" height="400" style="width:100%;height:100%;object-fit:cover;border-radius:24px;">
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="section-header reveal from-left">
+        <div class="section-tag">About me</div>
+        <h2 class="section-title">Engineer who ships.</h2>
+      </div>
+      <div class="about-body reveal from-right">
+        <p>I’m a full-stack developer with <strong>7+ years of experience</strong> turning ideas into fast, reliable, and easy-to-use web applications. I work across the whole stack, from designing APIs and databases to building clean, responsive interfaces.</p>
+        <p>I care about writing code that’s simple to maintain, shipping features that solve real problems, and keeping performance and user experience at the center of every decision.</p>
+        <p>I’m always learning, and lately that means building with AI and LLM tools. I also enjoy collaborating with teams to take products from first idea to launch.</p>
+        <dl class="about-facts">
+          <div><dt>Based in</dt><dd data-profile="location">Philippines</dd></div>
+          <div><dt>Main stack</dt><dd>React · Vue · Node.js · Laravel</dd></div>
+          <div><dt>Focus</dt><dd>Full-stack web development</dd></div>
+          <div><dt>Open to</dt><dd>Freelance &amp; full-time roles</dd></div>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -261,6 +356,7 @@
       <h2 class="section-title">Projects</h2>
     </div>
     <div class="projects-grid" id="projects-grid"></div>
+    <div class="projects-more reveal" id="projects-more"></div>
   </div>
 </section>
 
@@ -313,6 +409,10 @@
     <span style="font-size:0.8rem;color:var(--muted);"><span data-profile="title">Senior Fullstack Developer</span> · <span id="year"></span></span>
   </div>
 </footer>
+
+<button type="button" class="to-top" id="to-top" aria-label="Back to top" title="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
 <script src="profile.js"></script>
 <script>
@@ -425,7 +525,7 @@
     // No form key yet → fall back to the visitor's email app
     if (!P.formKey) {
       const subject = encodeURIComponent(`Portfolio inquiry from ${data.name}`);
-      const body = encodeURIComponent(`${data.message}\n\n— ${data.name} (${data.email})`);
+      const body = encodeURIComponent(`${data.message}\n\nFrom: ${data.name} (${data.email})`);
       window.location.href = `mailto:${P.email || ''}?subject=${subject}&body=${body}`;
       setStatus('Opening your email app…', 'ok');
       return;
@@ -446,7 +546,7 @@
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
       form.reset(); count.textContent = '0 / 2,000';
-      setStatus('Thanks! Your message has been sent — I’ll get back to you soon.', 'ok');
+      setStatus('Thanks! Your message has been sent. I’ll get back to you soon.', 'ok');
     } catch (err) {
       setStatus(`Sorry, the message couldn’t be sent. Please email me directly${P.email ? ` at ${P.email}` : ''}.`, 'err');
     } finally {
@@ -481,13 +581,6 @@ const ICON = {
 // Mirrors the "Technical Skills" section of the resume (Angel_Kenneth_Reyes_Resume.pdf)
 const SKILLS = [
   {
-    title: 'Languages',
-    pills: [
-      ['TypeScript', DEV('typescript')], ['JavaScript (ES6+)', DEV('javascript')], ['PHP', DEV('php')],
-      ['Java', DEV('java')], ['Python', DEV('python')], ['SQL', ICON.sql]
-    ]
-  },
-  {
     title: 'Frontend',
     pills: [
       ['React', DEV('react')], ['Next.js', DEV('nextjs')], ['Vue.js', DEV('vuejs')], ['Nuxt.js', DEV('nuxtjs')],
@@ -504,6 +597,15 @@ const SKILLS = [
     ]
   },
   {
+    title: 'Cloud & DevOps',
+    pills: [
+      ['AWS', AWS, 'Lambda · EC2 · S3 · CloudWatch · EventBridge'],
+      ['Google Cloud', DEV('googlecloud')], ['Docker', DEV('docker')], ['GitHub Actions', DEV('githubactions')],
+      ['GitLab CI', DEV('gitlab')], ['Linux', DEV('linux')], ['Ubuntu Server', DEV('ubuntu')], ['Apache', DEV('apache')],
+      ['SSH', DEV('ssh')], ['Datadog', SI('datadog')]
+    ]
+  },
+  {
     title: 'Databases & Messaging',
     pills: [
       ['PostgreSQL', DEV('postgresql')], ['MySQL', DEV('mysql')], ['MongoDB', DEV('mongodb')], ['Redis', DEV('redis')],
@@ -511,12 +613,11 @@ const SKILLS = [
     ]
   },
   {
-    title: 'Cloud & DevOps',
+    title: 'AI & LLM',
     pills: [
-      ['AWS Lambda', AWS], ['EC2', AWS], ['S3', AWS], ['CloudWatch', AWS], ['EventBridge', AWS],
-      ['Google Cloud', DEV('googlecloud')], ['Docker', DEV('docker')], ['GitHub Actions', DEV('githubactions')],
-      ['GitLab CI', DEV('gitlab')], ['Linux', DEV('linux')], ['Ubuntu Server', DEV('ubuntu')], ['Apache', DEV('apache')],
-      ['SSH', DEV('ssh')], ['Datadog', SI('datadog')]
+      ['OpenAI', SIV('openai')], ['Claude', SI('claude')], ['Gemini', SI('googlegemini')], ['RAG', ICON.rag],
+      ['AI Chatbots', ICON.chatbot], ['AI Agents & Automation', ICON.agent], ['GitHub Copilot', SI('githubcopilot')],
+      ['Cursor', SI('cursor')]
     ]
   },
   {
@@ -528,11 +629,10 @@ const SKILLS = [
     ]
   },
   {
-    title: 'AI & LLM',
+    title: 'Languages',
     pills: [
-      ['OpenAI', SIV('openai')], ['Claude', SI('claude')], ['Gemini', SI('googlegemini')], ['RAG', ICON.rag],
-      ['AI Chatbots', ICON.chatbot], ['AI Agents & Automation', ICON.agent], ['GitHub Copilot', SI('githubcopilot')],
-      ['Cursor', SI('cursor')]
+      ['TypeScript', DEV('typescript')], ['JavaScript (ES6+)', DEV('javascript')], ['PHP', DEV('php')],
+      ['Java', DEV('java')], ['Python', DEV('python')], ['SQL', ICON.sql]
     ]
   },
   {
@@ -549,95 +649,106 @@ const logoHtml = (logo, name) => {
   if (typeof logo === 'string' && logo.startsWith('<svg')) return logo;
   const src = typeof logo === 'string' ? logo : logo.src;
   // Very dark logos (black/navy) get inverted in dark mode so they stay visible
-  const classes = [typeof logo === 'object' && logo.wide && 'wide', /\/(symfony|ssh|amazonwebservices|nextjs|express|github|cursor|githubcopilot|jsonwebtokens|openai)(\/|\.svg$|$)/.test(src) && 'inv'].filter(Boolean);
+  const classes = [typeof logo === 'object' && logo.wide && 'wide', /\/(symfony|ssh|amazonwebservices|nextjs|express|github|cursor|githubcopilot|jsonwebtokens|openai|apachekafka|wordpress)(\/|\.svg$|$)/.test(src) && 'inv'].filter(Boolean);
   const cls = classes.length ? ` class="${classes.join(' ')}"` : '';
   return `<img src="${src}" alt=""${cls} loading="lazy" onerror="this.remove()" title="${name}">`;
 };
 
 const PROJECTS = [
   {
-    image: './entertainment.png',
+    image: './entertainment.webp',
     badge: 'Website',
+    category: 'Entertainment',
     title: 'GMA Entertainment',
     desc: "GMA Network's official entertainment portal featuring the latest showbiz and celebrity news, Kapuso stars, teleserye updates, exclusive videos, photos, and digital content from GMA programs.",
     tags: [],
     url: 'https://www.gmanetwork.com/entertainment/'
   },
   {
-    image: './news.png',
+    image: './news.webp',
     badge: 'Website',
+    category: 'News',
     title: 'GMA News Online',
     desc: "GMA Network's digital news platform delivering breaking news, public affairs, business, sports, and regional updates from the Philippines and around the world.",
     tags: [],
     url: 'https://www.gmanetwork.com/news/'
   },
   {
-    image: './lifestyle.png',
+    image: './lifestyle.webp',
     badge: 'Website',
+    category: 'Lifestyle',
     title: 'GMA Lifestyle',
     desc: 'A lifestyle portal featuring articles on travel, food, health, fitness, fashion, beauty, relationships, home, and shopping.',
     tags: [],
     url: 'https://www.gmanetwork.com/lifestyle/'
   },
   {
-    image: './sparkle.png',
+    image: './sparkle.webp',
     badge: 'Website',
+    category: 'Entertainment',
     title: 'Sparkle GMA Artist Center',
     desc: 'The official home of Sparkle, showcasing GMA artists, celebrity news, talents, events, and exclusive entertainment content.',
     tags: [],
     url: 'https://www.gmanetwork.com/sparkle/'
   },
   {
-    image: './music.png',
+    image: './music.webp',
     badge: 'Website',
+    category: 'Entertainment',
     title: 'GMA Music',
     desc: "GMA Network's music platform featuring artists, music releases, videos, playlists, and entertainment updates.",
     tags: [],
     url: 'https://www.gmanetwork.com/music/'
   },
   {
-    image: './international.png',
+    image: './international.webp',
     badge: 'Website',
+    category: 'Products & Services',
     title: 'GMA International',
     desc: 'Provides Filipinos abroad access to GMA programs, channels, and services worldwide.',
     tags: [],
     url: 'https://www.gmanetwork.com/international/'
   },
   {
-    image: './kf.png',
+    image: './kf.webp',
     badge: 'Website',
+    category: 'Lifestyle',
     title: 'GMA Kapuso Foundation',
     desc: 'The corporate social responsibility arm of GMA Network focused on disaster relief, education, healthcare, and community development programs.',
     tags: [],
     url: 'https://www.gmanetwork.com/kapusofoundation/'
   },
   {
-    image: './gmaplay.png',
+    image: './gmaplay.webp',
     badge: 'Website',
+    category: 'Entertainment',
     title: 'GMA Play',
     desc: 'A digital content platform offering on-demand access to selected GMA programs and exclusive media content.',
     tags: [],
     url: 'https://www.gmanetwork.com/gmaplay/'
   },
   {
-    image: './gtv.png',
+    image: './gtv.webp',
     badge: 'Website',
+    category: 'Entertainment',
     title: 'GTV',
     desc: "GMA Network's free-to-air channel featuring entertainment, lifestyle, sports, movies, and news programs.",
     tags: [],
     url: 'https://www.gmanetwork.com/gtv/'
   },
   {
-    image: './affordabox.png',
+    image: './affordabox.webp',
     badge: 'Website',
+    category: 'Products & Services',
     title: 'GMA Affordabox',
     desc: "Information hub for GMA's digital TV receiver that enables free-to-air digital television viewing with enhanced features.",
     tags: [],
     url: 'https://www.gmanetwork.com/affordabox/'
   },
   {
-    image: './now.png',
+    image: './now.webp',
     badge: 'Website',
+    category: 'Products & Services',
     title: 'GMA Now Digital TV Receiver',
     desc: 'Product page for GMA Now, a portable digital TV receiver that allows users to watch live GMA channels on mobile devices.',
     tags: [],
@@ -657,10 +768,11 @@ SKILLS.forEach(s => {
       <h3>${s.title}</h3>
       <span class="skill-count">${s.pills.length} tools</span>
     </div>
-    <div class="skill-tiles">${s.pills.map(([name, logo], i) => `
-      <div class="skill-tile" style="--d:${(0.1 + i * 0.04).toFixed(2)}s">
+    <div class="skill-tiles">${s.pills.map(([name, logo, sub], i) => `
+      <div class="skill-tile${sub ? ' has-sub' : ''}" style="--d:${(0.1 + i * 0.04).toFixed(2)}s">
         <div class="skill-logo">${logoHtml(logo, name)}</div>
         <span class="skill-name">${name}</span>
+        ${sub ? `<span class="skill-sub">${sub}</span>` : ''}
       </div>`).join('')}</div>
   `;
   skillsGrid.appendChild(card);
@@ -670,10 +782,11 @@ const projectsGrid = document.getElementById('projects-grid');
 PROJECTS.forEach((p, i) => {
   const card = document.createElement('div');
   card.className = 'project-card reveal';
+  card.dataset.category = p.category || 'Other';
   card.style.setProperty('--d', `${(i % 4) * 0.1}s`);
   card.innerHTML = `
     <div class="project-thumb">
-      <img src="${p.image}" alt="${p.title}">
+      <img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async" width="1200" height="675">
       <span class="project-badge">${p.badge}</span>
     </div>
     <div class="project-body">
@@ -687,6 +800,48 @@ PROJECTS.forEach((p, i) => {
   `;
   projectsGrid.appendChild(card);
 });
+
+// ── "More on GitHub" line under the projects ──
+(function projectsMore() {
+  const P = typeof PROFILE !== 'undefined' ? PROFILE : {};
+  const more = document.getElementById('projects-more');
+  if (P.github) more.innerHTML = `See more of my work, including personal projects and experiments, on <a href="${P.github}" target="_blank" rel="noopener">GitHub ↗</a>`;
+  else more.remove();
+})();
+
+// ── Hero cursor spotlight ──
+(function heroSpotlight() {
+  const hero = document.getElementById('home'), spot = document.getElementById('hero-spot');
+  if (!hero || !spot || !window.matchMedia('(hover: hover)').matches) return;
+  let raf = 0;
+  hero.addEventListener('pointermove', e => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      const r = hero.getBoundingClientRect();
+      spot.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      spot.style.setProperty('--my', `${e.clientY - r.top}px`);
+      raf = 0;
+    });
+  });
+})();
+
+// ── Mobile menu ──
+(function mobileMenu() {
+  const navEl = document.getElementById('nav'), btn = document.getElementById('menu-toggle');
+  const setOpen = open => {
+    navEl.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  btn.addEventListener('click', () => setOpen(!navEl.classList.contains('open')));
+  document.querySelectorAll('#nav-links a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('click', e => { if (!navEl.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+})();
+
+// ── Back to top ──
+const toTop = document.getElementById('to-top');
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 // Reveal-on-scroll
 const observer = new IntersectionObserver(entries => {
@@ -714,6 +869,7 @@ function onScroll() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
   nav.classList.toggle('scrolled', y > 20);
+  toTop.classList.toggle('show', y > window.innerHeight * 0.8);
 
   if (!reduceMotion && y < window.innerHeight * 1.2) {
     parallax.forEach(el => {

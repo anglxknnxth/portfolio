@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 const PROFILE = {
   name:     'Angel Kenneth Reyes',
-  title:    'Senior Fullstack Developer',
+  title:    'Senior Full-Stack Software Engineer',
   location: 'Philippines',
 
   email:    'angelkennethreyes@gmail.com',
